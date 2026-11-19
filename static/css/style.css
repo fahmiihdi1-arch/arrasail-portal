@@ -1,0 +1,165 @@
+:root {
+    --primary: #087E8B;
+    --dark: #065A65;
+    --light: #35B7B0;
+    --background: #E6F5F4;
+    --white: #FFFFFF;
+    --text: #263238;
+
+    --font-main: 'Cairo', sans-serif;
+    --font-arabic: 'Amiri', serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--white);
+    color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-main);
+    font-weight: 700;
+}
+
+.arabic-text {
+    font-family: var(--font-arabic);
+    direction: rtl;
+}
+
+/* Navbar */
+
+.navbar {
+    background: var(--dark);
+    padding: 12px 0;
+}
+
+.logo-container {
+    background: white;
+    padding: 3px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand-text {
+    font-family: var(--font-main);
+    font-weight: 800;
+    font-size: 19px;
+    color: white;
+    line-height: 1.2;
+}
+
+.brand-text small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.navbar .nav-link {
+    font-family: var(--font-main);
+    font-weight: 600;
+    color: white;
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: var(--light);
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        var(--dark),
+        var(--primary),
+        var(--light)
+    );
+
+    color: white;
+    padding: 75px 20px;
+}
+
+.hero-logo-wrapper {
+    background: white;
+    display: inline-flex;
+    padding: 10px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.hero-logo {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.hero h3 {
+    font-family: var(--font-arabic);
+    font-size: 38px;
+}
+
+.hero p {
+    line-height: 1.8;
+}
+
+/* News */
+
+.news-card {
+    border: none;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Footer */
+
+.footer {
+    background: var(--dark);
+    color: white;
+}
+
+.article-content {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .navbar-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .hero-logo {
+        width: 130px;
+        height: 130px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}

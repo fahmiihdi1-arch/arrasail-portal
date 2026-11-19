@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+
+<div class="arrasail-dashboard">
+
+    <div class="dashboard-header">
+
+        <img src="{% static 'images/arrasaillogo.jpeg' %}"
+             alt="Logo ARRASAIL">
+
+        <div>
+            <h1>Selamat Datang di ARRASAIL</h1>
+
+            <p>
+                Dashboard Pengelolaan Portal Berita
+                Pers Bahasa Arab
+            </p>
+
+            <p class="arabic-dashboard">
+                مرحباً بكم في الرسائل
+            </p>
+        </div>
+
+    </div>
+
+    <div id="content-main">
+
+        {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+
+    </div>
+
+</div>
+
+{% endblock %}

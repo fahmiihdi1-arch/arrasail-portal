@@ -1,0 +1,97 @@
+{% extends 'portal/base.html' %}
+{% load static %}
+
+{% block title %}Beranda | ARRASAIL{% endblock %}
+
+{% block content %}
+
+
+<section class="hero">
+    <div class="container text-center">
+
+        <div class="hero-logo-wrapper">
+            <img src="{% static 'images/arrasaillogo.jpeg' %}"
+                 alt="Logo ARRASAIL"
+                 class="hero-logo">
+        </div>
+
+        <h1>ARRASAIL</h1>
+
+        <h3>الرسائل</h3>
+
+        <p>
+            اللغة العربية في ألسنتنا
+            <br>
+            والدنيا في قبضتنا
+        </p>
+
+        <p>
+            Media informasi, literasi, dan publikasi
+            dalam bahasa Arab.
+        </p>
+
+        <a href="{% url 'news_list' %}" class="btn btn-gold">
+            Jelajahi Berita
+        </a>
+
+    </div>
+</section>
+
+<section class="container my-5">
+
+    <div class="section-title">
+        <h2>Berita Terbaru</h2>
+        <p>Informasi dan aktivitas terbaru ARRASAIL</p>
+    </div>
+
+    <div class="row">
+
+        {% for article in articles %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card news-card h-100">
+
+                {% if article.image %}
+                <img src="{{ article.image.url }}"
+                     class="card-img-top"
+                     alt="{{ article.title }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <small class="text-success">
+                        {{ article.category }}
+                    </small>
+
+                    <h5 class="mt-2">
+                        {{ article.title }}
+                    </h5>
+
+                    <p>
+                        {{ article.content|truncatewords:20 }}
+                    </p>
+
+                    <a href="{% url 'news_detail' article.slug %}"
+                       class="btn btn-success">
+                        Baca Selengkapnya
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <p>Belum ada berita yang diterbitkan.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

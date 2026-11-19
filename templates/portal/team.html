@@ -1,0 +1,41 @@
+{% extends 'portal/base.html' %}
+{% load static %}
+{% block title %}Kepengurusan ARRASAIL{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <h1>Struktur Kepengurusan</h1>
+
+    <div class="row">
+
+        {% for member in members %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card text-center h-100">
+
+                {% if member.photo %}
+                <img src="{{ member.photo.url }}"
+                     class="card-img-top"
+                     alt="{{ member.name }}">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ member.name }}</h5>
+                    <p class="text-success">{{ member.position }}</p>
+                    <small>Periode {{ member.period }}</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+        <p>Data kepengurusan belum tersedia.</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

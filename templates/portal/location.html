@@ -1,0 +1,28 @@
+{% extends 'portal/base.html' %}
+{% load static %}
+{% block title %}Lokasi ARRASAIL{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <h1>Lokasi Kantor ARRASAIL</h1>
+
+    {% if office %}
+
+        <p>{{ office.address }}</p>
+
+        {% if office.map_url %}
+        <a href="{{ office.map_url }}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-success">
+            Lihat Google Maps
+        </a>
+        {% endif %}
+
+    {% else %}
+        <p>Informasi lokasi belum tersedia.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

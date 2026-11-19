@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* Admin typography */
+
+body,
+#header,
+#content,
+#container {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* Header */
+
+#header {
+    background: #065A65;
+    color: white;
+    padding: 12px 25px;
+}
+
+#header a:link,
+#header a:visited {
+    color: white;
+}
+
+/* Admin logo */
+
+.arrasail-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.arrasail-admin-logo {
+    display: flex;
+    background: white;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.arrasail-admin-logo img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.arrasail-admin-title h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    color: white;
+}
+
+.arrasail-admin-title span {
+    font-size: 12px;
+    color: #D8F4F1;
+}
+
+/* Dashboard */
+
+.arrasail-dashboard {
+    font-family: 'Cairo', sans-serif;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #E6F5F4;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+}
+
+.dashboard-header h1 {
+    color: #065A65;
+    font-weight: 800;
+    font-size: 25px;
+}
+
+.dashboard-header p {
+    color: #263238;
+}
+
+.arabic-dashboard {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    font-size: 25px;
+    color: #087E8B !important;
+}
+
+/* Admin module headings */
+
+.module h2,
+.module caption {
+    background: #087E8B;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+}
+
+/* Buttons */
+
+.button,
+input[type=submit],
+.submit-row input {
+    background: #087E8B;
+    border-radius: 5px;
+}
+
+.button:hover,
+input[type=submit]:hover {
+    background: #065A65;
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard-header img {
+        width: 100px;
+        height: 100px;
+    }
+}

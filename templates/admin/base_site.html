@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+ARRASAIL Administration
+{% endblock %}
+
+{% block branding %}
+
+
+
+<div class="arrasail-admin-brand">
+
+    <a href="{% url 'admin:index' %}"
+       class="arrasail-admin-logo">
+
+        <img src="{% static 'images/arrasaillogo.jpeg' %}"
+             alt="Logo ARRASAIL">
+
+    </a>
+
+    <div class="arrasail-admin-title">
+        <h1>ARRASAIL</h1>
+        <span>Administration Panel</span>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<link rel="stylesheet"
+      href="{% static 'css/admin.css' %}">
+
+{% endblock %}
