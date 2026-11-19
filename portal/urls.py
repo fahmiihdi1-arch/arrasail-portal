@@ -17,4 +17,5 @@ urlpatterns = [
     path('kepengurusan/', views.team, name='team'),
 
     path('lokasi/', views.location, name='location'),
+
 ]
