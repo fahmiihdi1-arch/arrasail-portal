@@ -28,8 +28,6 @@
 {% load static %}
 
 <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-
         <a class="navbar-brand d-flex align-items-center"
            href="{% url 'home' %}">
 
@@ -106,6 +104,11 @@
     <h5>ARRASAIL</h5>
     <p>Portal Berita Pers Bahasa Arab</p>
     <small>&copy; 2026 ARRASAIL. All Rights Reserved.</small>
+    <br>
+    <a href="{% url 'admin:login' %}" class="admin-button">
+            <i class="fas fa-user-shield"></i>
+            Administrator
+    </a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
