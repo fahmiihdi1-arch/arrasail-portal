@@ -32,20 +32,15 @@ DEBUG = os.environ.get("DEBUG", "TRUE").lower() == "true"
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    ".vercel.app"
 ]
 
-RENDER_EXTERNAL_HOSTNAME = os.environ.get(
-    "RENDER_EXTERNAL_HOSTNAME"
-)
+VERCEL_URL = os.environ.get("VERCEL_URL")
 
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-
-if RENDER_EXTERNAL_HOSTNAME:
+if VERCEL_URL:
     CSRF_TRUSTED_ORIGINS = [
-        f"https://{RENDER_EXTERNAL_HOSTNAME}"
+        f"https://{VERCEL_URL}"
     ]
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
