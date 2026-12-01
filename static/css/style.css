@@ -163,3 +163,479 @@ h1, h2, h3, h4, h5, h6 {
         font-size: 36px;
     }
 }
+/* =========================================
+   ARRASAIL - GLOBAL VISUAL ENHANCEMENT
+========================================= */
+
+:root {
+    --arrasail-primary: #13a6a0;
+    --arrasail-primary-dark: #087e7a;
+    --arrasail-navy: #102b46;
+    --arrasail-navy-deep: #071c30;
+    --arrasail-gold: #d6b36a;
+    --arrasail-white: #ffffff;
+    --arrasail-text: #23394d;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.arrasa-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    width: 100%;
+
+    background: rgba(8, 38, 58, 0.94);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    padding: 14px 0;
+
+    transition:
+        padding 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* Navbar ketika scrolling */
+
+.arrasa-navbar.navbar-scrolled {
+    padding: 8px 0;
+
+    background: rgba(7, 28, 48, 0.97);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo-container {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    background: white;
+
+    box-shadow:
+        0 0 0 2px rgba(19, 166, 160, 0.25),
+        0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.logo-container:hover {
+    transform: rotate(-5deg) scale(1.08);
+
+    box-shadow:
+        0 0 0 3px rgba(19, 166, 160, 0.5),
+        0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-logo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   BRAND TEXT
+========================================= */
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+
+    color: white;
+
+    line-height: 1.2;
+}
+
+.brand-name {
+    font-family: "Cairo", sans-serif;
+
+    font-size: 1.25rem;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.brand-text small {
+    color: rgba(255, 255, 255, 0.7);
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   NAV LINKS
+========================================= */
+
+.arrasa-navbar .navbar-nav {
+    gap: 8px;
+}
+
+.arrasa-navbar .nav-link {
+    position: relative;
+
+    color: rgba(255, 255, 255, 0.82) !important;
+
+    font-family: "Cairo", sans-serif;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    padding: 10px 15px !important;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* Underline animation */
+
+.arrasa-navbar .nav-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 4px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--arrasail-primary);
+
+    border-radius: 10px;
+
+    transform: translateX(-50%);
+
+    transition: width 0.35s ease;
+}
+
+
+.arrasa-navbar .nav-link:hover {
+    color: white !important;
+
+    transform: translateY(-2px);
+}
+
+.arrasa-navbar .nav-link:hover::after {
+    width: 65%;
+}
+
+
+/* =========================================
+   MOBILE NAVBAR
+========================================= */
+
+.custom-toggler {
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+
+    border-radius: 10px !important;
+
+    padding: 9px 10px !important;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    box-shadow: none !important;
+}
+
+.custom-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(19, 166, 160, 0.2) !important;
+}
+
+.toggler-line {
+    width: 22px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 5px;
+
+    transition: all 0.3s ease;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.arrasa-footer {
+    position: relative;
+
+    overflow: hidden;
+
+    margin-top: 80px;
+
+    padding: 55px 0 20px;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            rgba(19, 166, 160, 0.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            var(--arrasail-navy),
+            var(--arrasail-navy-deep)
+        );
+}
+
+
+/* Decorative background */
+
+.arrasa-footer::before {
+    content: "";
+
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 350px;
+    height: 350px;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 50%;
+}
+
+.arrasa-footer::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -120px;
+    left: -120px;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid rgba(19, 166, 160, 0.15);
+
+    border-radius: 50%;
+}
+
+
+/* Footer layout */
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+}
+
+
+.footer-brand h4 {
+    font-family: "Cairo", sans-serif;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: white;
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-arabic {
+    font-family: "Amiri", serif;
+
+    font-size: 1.5rem;
+
+    color: var(--arrasail-gold);
+}
+
+
+/* Footer navigation */
+
+.footer-links {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.75);
+
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--arrasail-primary);
+
+    transform: translateY(-2px);
+}
+
+
+/* Admin button */
+
+.admin-button {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(19, 166, 160, 0.5);
+
+    border-radius: 12px;
+
+    background: rgba(19, 166, 160, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.admin-button:hover {
+    color: white;
+
+    background: var(--arrasail-primary);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(19, 166, 160, 0.25);
+}
+
+
+/* Footer bottom */
+
+.footer-bottom {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    margin-top: 35px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+    .arrasa-navbar .navbar-nav {
+        gap: 2px;
+
+        padding-top: 15px;
+    }
+
+    .arrasa-navbar .nav-link {
+        padding: 12px 10px !important;
+    }
+
+    .arrasa-navbar .nav-link::after {
+        left: 10px;
+
+        transform: none;
+    }
+
+    .arrasa-navbar .nav-link:hover::after {
+        width: 40px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .logo-container {
+        width: 42px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 1.05rem;
+    }
+
+    .brand-text small {
+        font-size: 0.65rem;
+    }
+
+    .arrasa-footer {
+        padding: 40px 0 20px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+}
