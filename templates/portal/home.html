@@ -1,3 +1,4 @@
+
 {% extends 'portal/base.html' %}
 {% load static %}
 
@@ -5,93 +6,188 @@
 
 {% block content %}
 
+<!-- HERO SECTION -->
+<section class="hero hero-modern">
+    <div class="hero-pattern"></div>
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
 
-<section class="hero">
-    <div class="container text-center">
-
-        <div class="hero-logo-wrapper">
+    <div class="container hero-content">
+        <div class="hero-logo-wrapper reveal">
             <img src="{% static 'images/arrasaillogo.jpeg' %}"
                  alt="Logo ARRASAIL"
                  class="hero-logo">
         </div>
 
-        <h1>ARRASAIL</h1>
+        <span class="hero-eyebrow reveal">
+            MEDIA INFORMASI & LITERASI BAHASA ARAB
+        </span>
 
-        <h3>الرسائل</h3>
+        <h1 class="hero-title reveal">ARRASAIL</h1>
 
-        <p class="arabic-slogan" dir="rtl" lang="ar">
-         اللُّغَةُ الْعَرَبِيَّةُ فِي أَلْسِنَتِنَا
-        <br>
-         فَالدُّنْيَا عَلَى قَبْضَتِنَا
+        <h2 class="hero-arabic reveal" lang="ar" dir="rtl">
+            الرَّسَائِل
+        </h2>
+
+        <div class="hero-divider reveal">
+            <span></span>
+            <i></i>
+            <span></span>
+        </div>
+
+        <p class="arabic-slogan reveal" dir="rtl" lang="ar">
+            اللُّغَةُ الْعَرَبِيَّةُ فِي أَلْسِنَتِنَا
+            <br>
+            فَالدُّنْيَا عَلَى قَبْضَتِنَا
         </p>
 
-        <p>
-            Media informasi, literasi, dan publikasi
-            dalam bahasa Arab.
+        <p class="hero-description reveal">
+            Menghadirkan informasi, literasi, dan publikasi
+            melalui bahasa Arab dengan semangat intelektualitas
+            dan kreativitas.
         </p>
 
-        <a href="{% url 'news_list' %}" class="btn btn-gold">
-            Jelajahi Berita
-        </a>
+        <div class="hero-actions reveal">
+            <a href="{% url 'news_list' %}" class="btn btn-gold hero-button">
+                Jelajahi Berita
+                <span class="button-arrow">→</span>
+            </a>
+        </div>
 
+        <div class="hero-scroll-indicator">
+            <span></span>
+            <small>SCROLL UNTUK MENJELAJAHI</small>
+        </div>
     </div>
 </section>
 
-<section class="container my-5">
 
-    <div class="section-title">
-        <h2>Berita Terbaru</h2>
-        <p>Informasi dan aktivitas terbaru ARRASAIL</p>
-    </div>
+<!-- NEWS SECTION -->
+<section class="news-section">
+    <div class="container">
 
-    <div class="row">
+        <div class="news-heading reveal">
+            <div>
+                <span class="section-eyebrow">KABAR TERKINI</span>
+                <h2 class="section-heading">Berita Terbaru</h2>
+                <p class="section-description">
+                    Informasi dan aktivitas terbaru dari ARRASAIL.
+                </p>
+            </div>
 
-        {% for article in articles %}
+            <a href="{% url 'news_list' %}" class="news-more-link">
+                Lihat Semua Berita <span>→</span>
+            </a>
+        </div>
 
-        <div class="col-md-4 mb-4">
 
-            <div class="card news-card h-100">
+        <div class="row g-4">
 
-                {% if article.image %}
-                <img src="{{ article.image.url }}"
-                     class="card-img-top"
-                     alt="{{ article.title }}">
-                {% endif %}
+            {% for article in articles %}
 
-                <div class="card-body">
+            <div class="col-md-6 col-lg-4 reveal">
 
-                    <small class="text-success">
-                        {{ article.category }}
-                    </small>
-
-                    <h5 class="mt-2">
-                        {{ article.title }}
-                    </h5>
-
-                    <p>
-                        {{ article.content|truncatewords:20 }}
-                    </p>
+                <article class="news-card">
 
                     <a href="{% url 'news_detail' article.slug %}"
-                       class="btn btn-success">
-                        Baca Selengkapnya
+                       class="news-image-link">
+
+                        {% if article.image %}
+                        <img src="{{ article.image.url }}"
+                             class="news-image"
+                             alt="{{ article.title }}">
+                        {% else %}
+                        <div class="news-image-placeholder">
+                            <span>ARRASAIL</span>
+                        </div>
+                        {% endif %}
+
+                        <span class="news-image-overlay"></span>
                     </a>
 
+                    <div class="news-card-content">
+
+                        <div class="news-meta">
+                            <span class="news-category">
+                                {{ article.category }}
+                            </span>
+
+                            {% if article.published_at %}
+                            <span class="news-date">
+                                {{ article.published_at|date:"d M Y" }}
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <h3 class="news-title">
+                            <a href="{% url 'news_detail' article.slug %}">
+                                {{ article.title }}
+                            </a>
+                        </h3>
+
+                        <p class="news-excerpt">
+                            {% if article.excerpt %}
+                                {{ article.excerpt|truncatewords:22 }}
+                            {% else %}
+                                {{ article.content|striptags|truncatewords:22 }}
+                            {% endif %}
+                        </p>
+
+                        <a href="{% url 'news_detail' article.slug %}"
+                           class="news-read-more">
+                            Baca Selengkapnya
+                            <span>→</span>
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-12">
+                <div class="news-empty">
+                    <div class="empty-icon">✦</div>
+                    <h3>Belum Ada Berita</h3>
+                    <p>
+                        Berita terbaru ARRASAIL akan ditampilkan di sini.
+                        Silakan kunjungi kembali nanti.
+                    </p>
                 </div>
             </div>
 
+            {% endfor %}
+
         </div>
-
-        {% empty %}
-
-        <div class="col-12">
-            <p>Belum ada berita yang diterbitkan.</p>
-        </div>
-
-        {% endfor %}
-
     </div>
+</section>
 
+
+<!-- BRAND SECTION -->
+<section class="brand-section">
+    <div class="container">
+        <div class="brand-panel reveal">
+            <div class="brand-pattern"></div>
+
+            <span class="section-eyebrow">ARRASAIL DIGITAL PRESS</span>
+
+            <h2>
+                Bahasa, Pengetahuan,<br>
+                dan Peradaban.
+            </h2>
+
+            <p>
+                Menjadikan bahasa Arab sebagai jembatan untuk
+                memperluas wawasan, membangun literasi, dan
+                menyebarkan informasi.
+            </p>
+
+            <a href="{% url 'about' %}" class="brand-link">
+                Mengenal ARRASAIL <span>→</span>
+            </a>
+        </div>
+    </div>
 </section>
 
 {% endblock %}
